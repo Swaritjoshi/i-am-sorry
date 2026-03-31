@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>I am sorry Hana </title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #fef5f0 0%, #fce9e2 100%);
+            font-family: system-ui, 'Segoe UI', 'Roboto', sans-serif;
+            min-height: 100vh;
+            padding: 2rem 1.5rem;
+        }
+
+        /* main container */
+        .sorry-universe {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 250, 245, 0.6);
+            border-radius: 64px;
+            backdrop-filter: blur(2px);
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.2);
+            padding: 2rem 1.8rem;
+            border: 1px solid rgba(255, 210, 190, 0.7);
+        }
+
+        /* header with heart */
+        .gentle-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px dashed #ffb49a;
+        }
+
+        .gentle-header h2 {
+            font-size: 1.8rem;
+            color: #c45a3b;
+            font-weight: 500;
+            letter-spacing: -0.3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .heart-beat {
+            font-size: 2rem;
+            animation: softPulse 1.6s infinite;
+            display: inline-block;
+        }
+
+        @keyframes softPulse {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.12); opacity: 1; text-shadow: 0 0 5px #ff8a6b; }
+        }
+
+        .counter-badge {
+            background: #ffd9ce;
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 60px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #b34527;
+            margin-top: 8px;
+        }
+
+        /* GRID - displays all 1000 apologies in a beautiful mosaic */
+        .sorry-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px 14px;
+            max-height: 70vh;
+            overflow-y: auto;
+            padding: 1rem 0.5rem 1.5rem;
+            background: rgba(255, 245, 240, 0.4);
+            border-radius: 48px;
+            scroll-behavior: smooth;
+        }
+
+        /* individual sorry item — each one will have unique style via JS */
+        .sorry-item {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 60px;
+            transition: all 0.2s ease;
+            cursor: default;
+            white-space: nowrap;
+            font-size: 1rem;
+            font-weight: 500;
+            backdrop-filter: blur(2px);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+        }
+
+        /* subtle hover effect keeps it playful */
+        .sorry-item:hover {
+            transform: scale(1.05) translateY(-2px);
+            filter: brightness(1.02);
+            z-index: 2;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+        }
+
+        /* scrollbar styling */
+        .sorry-grid::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        .sorry-grid::-webkit-scrollbar-track {
+            background: #ffe1d4;
+            border-radius: 20px;
+        }
+
+        .sorry-grid::-webkit-scrollbar-thumb {
+            background: #f0987a;
+            border-radius: 20px;
+        }
+
+        .sorry-grid::-webkit-scrollbar-thumb:hover {
+            background: #e26e4a;
+        }
+
+        /* footer note */
+        .footer-message {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.85rem;
+            color: #c2866e;
+            font-weight: 450;
+            background: rgba(255, 240, 230, 0.7);
+            padding: 0.7rem;
+            border-radius: 50px;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        @media (max-width: 680px) {
+            .sorry-universe {
+                padding: 1.2rem;
+            }
+            .sorry-item {
+                font-size: 0.85rem;
+                padding: 3px 10px;
+            }
+            .gentle-header h2 {
+                font-size: 1.4rem;
+            }
+        }
+
+        /* tiny loading indicator not needed — generate on fly */
+    </style>
+    <!-- import multiple font families for diversity: we'll assign random fonts per item -->
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Dancing+Script:wght@400;600;700&family=Kaushan+Script&family=Quicksand:wght@400;500;600&family=Roboto+Mono:ital@0;1&family=Playfair+Display:ital@0;1&family=Montserrat:ital,wght@0,400;0,600;1,400&family=Lobster&family=Fredoka+One&family=Indie+Flower&family=Righteous&family=Patrick+Hand&family=Comfortaa:wght@400;600&family=Josefin+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="sorry-universe">
+    <div class="gentle-header">
+        <h2>
+            <span class="heart-beat">💔</span>
+            I am sorry Hana
+            <span class="heart-beat">❤️‍🩹</span>
+        </h2>
+        <div class="counter-badge" id="counterDisplay">✨ 1000 apologies from my heart ✨</div>
+        <p style="margin-top: 10px; font-size: 0.95rem; color:#c0532f;">mai emotion bolke nhi likh ke express karna chahta tha ,dekho chahta toh aapko mai letter bhi likh deta par kya hai ke vo boring lagta isliye mene lagah bhag 1000 baar sorry likha hai</p>
+    </div>
+
+    <!-- grid will hold exactly 1000 "i am sorry Hana" elements -->
+    <div id="sorryGridContainer" class="sorry-grid"></div>
+
+    <div class="footer-message">
+        🌸 Every "I am sorry Hana" carries a different shade of regret, hope & love. Forgive me? 🌸
+    </div>
+</div>
+
+<script>
+    (function() {
+        const TOTAL = 1000;
+        const container = document.getElementById('sorryGridContainer');
+        
+        // ----- massive list of different fonts (to ensure each item can have unique or diverse look)
+        // we will pull from a rich set of google fonts already imported + system fallbacks
+        const fontList = [
+            "'Pacifico', cursive", "'Dancing Script', cursive", "'Kaushan Script', cursive",
+            "'Quicksand', sans-serif", "'Roboto Mono', monospace", "'Playfair Display', serif",
+            "'Montserrat', sans-serif", "'Lobster', cursive", "'Fredoka One', cursive",
+            "'Indie Flower', cursive", "'Righteous', cursive", "'Patrick Hand', cursive",
+            "'Comfortaa', cursive", "'Josefin Sans', sans-serif", "'Poppins', sans-serif",
+            "'Bebas Neue', cursive", "'Great Vibes', cursive", "'Shadows Into Light', cursive",
+            "'Architects Daughter', cursive", "'Caveat', cursive", "'Amatic SC', cursive",
+            "'Nanum Pen Script', cursive", "'Courgette', cursive", "'Satisfy', cursive",
+            "'Fugaz One', cursive", "'Anton', sans-serif", "'Lemonada', cursive",
+            "'Yanone Kaffeesatz', sans-serif", "'Abel', sans-serif", "'Abril Fatface', cursive",
+            "'Alfa Slab One', cursive", "'Cinzel', serif", "'Cormorant Garamond', serif",
+            "'DM Sans', sans-serif", "'EB Garamond', serif", "'Gloock', serif",
+            "'Kanit', sans-serif", "'Lilita One', cursive", "'M PLUS Rounded 1c', sans-serif",
+            "'Merriweather', serif", "'Nunito', sans-serif", "'Orbitron', sans-serif",
+            "'Oswald', sans-serif", "'PT Sans', sans-serif", "'Raleway', sans-serif",
+            "'Rubik', sans-serif", "'Teko', sans-serif", "'Ubuntu', sans-serif",
+            "'Work Sans', sans-serif", "'ZCOOL KuaiLe', cursive", "'Syne Mono', monospace",
+            "'Space Mono', monospace", "'Inconsolata', monospace", "'Courier Prime', monospace"
+        ];
+        
+        // Helper: generate random HEX color (vibrant but readable, soft tones + bright also allowed)
+        // we want distinct colors: sometimes pastel, sometimes deep, always different.
+        function getRandomColor() {
+            // approach: generate HSL for better control: hue 0-360, saturation 55%-85%, lightness 45%-75% for readability
+            const hue = Math.floor(Math.random() * 360);
+            const saturation = Math.floor(Math.random() * 55) + 45; // 45% to 95% vibrant
+            const lightness = Math.floor(Math.random() * 40) + 45; // 45% to 85% - readable on light background
+            return `hsl(${hue}, ${saturation}%, ${lightness}%)`;
+        }
+        
+        // also random background color (very light semi-transparent) to make each item pop? optional but adds charm
+        // but we want text color to be main differentiation, we can also add random subtle background
+        function getRandomBg() {
+            // subtle pastel background with low opacity
+            const hue = Math.floor(Math.random() * 360);
+            return `hsla(${hue}, 70%, 85%, 0.35)`;
+        }
+        
+        // random font size (between 0.75rem and 1.7rem) to add more diversity
+        function getRandomFontSize() {
+            const sizes = ['0.75rem', '0.8rem', '0.85rem', '0.9rem', '0.95rem', '1rem', '1.05rem', '1.1rem', '1.15rem', '1.2rem', '1.3rem', '1.4rem', '1.5rem'];
+            return sizes[Math.floor(Math.random() * sizes.length)];
+        }
+        
+        // random font weight
+        function getRandomWeight() {
+            const weights = ['400', '500', '600', '700', '800', '900'];
+            return weights[Math.floor(Math.random() * weights.length)];
+        }
+        
+        // random letter spacing (tiny variation)
+        function getRandomLetterSpacing() {
+            return `${Math.floor(Math.random() * 2) - 0.5}px`; // -0.5px to 1px
+        }
+        
+        // random text shadow or not? subtle
+        function getRandomTextShadow() {
+            const shadows = ['none', '0 1px 2px rgba(0,0,0,0.05)', '0 1px 1px rgba(0,0,0,0.1)', '0 0 2px rgba(255,100,70,0.2)'];
+            return shadows[Math.floor(Math.random() * shadows.length)];
+        }
+        
+        // random transform: slight rotate for some items? but keep readability
+        function getRandomRotate() {
+            const rotate = Math.floor(Math.random() * 6) - 3; // -3deg to 3deg
+            return `rotate(${rotate}deg)`;
+        }
+        
+        // random italic or normal?
+        function getRandomFontStyle() {
+            const styles = ['normal', 'italic', 'oblique'];
+            return styles[Math.floor(Math.random() * 3)];
+        }
+        
+        // store used fonts to ensure variety, but we can just randomly pick from fontList each time
+        // also we want each item to be independent, so generate on the fly for each of 1000 items
+        
+        // Performance: using DocumentFragment to batch append 1000 elements
+        const fragment = document.createDocumentFragment();
+        
+        for (let i = 0; i < TOTAL; i++) {
+            const span = document.createElement('span');
+            span.className = 'sorry-item';
+            // set text: exactly "i am sorry Hana" (lowercase i? but we respect exact phrase: "I am sorry Hana" with capital I? 
+            // To be consistent with requirement: "i am sorry Hana" - but I will show "i am sorry Hana" as literal (case as per request: i am sorry Hana)
+            // The request says: "i am sorry Hana" 1000 time — so we use exactly that string.
+            span.textContent = "i am sorry Hana";
+            
+            // Randomly assign different font from fontList
+            const randomFont = fontList[Math.floor(Math.random() * fontList.length)];
+            const textColor = getRandomColor();
+            const bgColor = getRandomBg();
+            const fontSize = getRandomFontSize();
+            const fontWeight = getRandomWeight();
+            const letterSpacing = getRandomLetterSpacing();
+            const textShadow = getRandomTextShadow();
+            const rotateValue = getRandomRotate();
+            const fontStyle = getRandomFontStyle();
+            // optional: add tiny border radius variation
+            const borderRadius = `${Math.floor(Math.random() * 20) + 4}px`;
+            
+            // Apply all inline styles — so each sorry item looks completely distinct
+            span.style.fontFamily = randomFont;
+            span.style.color = textColor;
+            span.style.backgroundColor = bgColor;
+            span.style.fontSize = fontSize;
+            span.style.fontWeight = fontWeight;
+            span.style.letterSpacing = letterSpacing;
+            span.style.textShadow = textShadow;
+            span.style.transform = rotateValue;
+            span.style.fontStyle = fontStyle;
+            span.style.borderRadius = borderRadius;
+            span.style.display = 'inline-block';
+            span.style.transition = 'all 0.2s ease';
+            span.style.padding = '4px 12px';
+            span.style.margin = '2px 0px';
+            span.style.boxShadow = '0 1px 4px rgba(0,0,0,0.02)';
+            span.style.border = '1px solid rgba(0,0,0,0.02)';
+            
+            // additional tiny extra flair: add random text-decoration for some?
+            if (Math.random() > 0.85) {
+                span.style.textDecoration = 'underline dotted';
+                span.style.textUnderlineOffset = '3px';
+            }
+            if (Math.random() > 0.9) {
+                span.style.fontWeight = 'bold';
+            }
+            // add slight background gradient mix for few?
+            if (Math.random() > 0.92) {
+                const gradHue = Math.floor(Math.random() * 360);
+                span.style.background = `linear-gradient(135deg, hsla(${gradHue}, 70%, 75%, 0.4), hsla(${gradHue + 30}, 70%, 80%, 0.3))`;
+            }
+            
+            fragment.appendChild(span);
+        }
+        
+        container.appendChild(fragment);
+        
+        // update counter display to confirm 1000 unique items
+        const counterSpan = document.getElementById('counterDisplay');
+        if (counterSpan) {
+            counterSpan.innerHTML = `❤️ "Galati hogyi mere maa Maafi"  ❤️`;
+        }
+        
+        // small scroll effect to ensure grid shows everything smoothly
+        const grid = document.querySelector('.sorry-grid');
+        if (grid) {
+            // optional: add a little 'scroll to bottom' to showcase all messages? no need, but ensures user can scroll.
+            // just to make it friendly: add a note on hover
+        }
+        
+        // Additional: tooltip to show index? not needed but fine.
+        console.log(`Generated ${TOTAL} distinct apology messages with unique styles.`);
+        
+        // Hover effect already in CSS, but ensure inline styles don't conflict
+        // bonus: dynamic counter on scroll maybe? not necessary
+    })();
+</script>
+</body>
+</html>
